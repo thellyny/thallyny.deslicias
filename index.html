@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Thallyny Delícias</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#fdf7f2;
+color:#7a4529;
+overflow-x:hidden;
+}
+
+.container{
+max-width:1400px;
+margin:auto;
+padding:20px;
+}
+
+.header{
+text-align:center;
+padding:40px 20px;
+}
+
+.header img{
+width:260px;
+max-width:90%;
+}
+
+.subtitle{
+margin-top:12px;
+font-size:18px;
+color:#9b6a4b;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+margin-top:20px;
+}
+
+.section{
+background:white;
+border-radius:28px;
+padding:25px;
+border:1px solid #ead1c0;
+box-shadow:0 5px 15px rgba(0,0,0,.05);
+}
+
+.section h2{
+font-size:30px;
+margin-bottom:22px;
+color:#b56d46;
+}
+
+.item{
+padding:18px 0;
+border-bottom:1px dashed #e5c8b6;
+}
+
+.item:last-child{
+border:none;
+}
+
+.item-top{
+display:flex;
+justify-content:space-between;
+gap:10px;
+margin-bottom:10px;
+}
+
+.item-name{
+font-size:19px;
+font-weight:bold;
+}
+
+.item-price{
+font-size:22px;
+font-weight:bold;
+color:#b56d46;
+}
+
+.item-desc{
+font-size:14px;
+line-height:1.4;
+color:#9a6b4b;
+margin-bottom:12px;
+}
+
+.btn{
+width:100%;
+border:none;
+padding:12px;
+border-radius:14px;
+background:#b56d46;
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.02);
+}
+
+.cart-button{
+position:fixed;
+left:20px;
+bottom:20px;
+background:#b56d46;
+color:white;
+border:none;
+padding:16px 22px;
+border-radius:999px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+z-index:1000;
+box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+.whatsapp{
+position:fixed;
+right:20px;
+bottom:20px;
+width:70px;
+height:70px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:34px;
+text-decoration:none;
+color:white;
+z-index:1000;
+box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+.cart-overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.35);
+opacity:0;
+visibility:hidden;
+transition:.3s;
+z-index:2000;
+}
+
+.cart-overlay.active{
+opacity:1;
+visibility:visible;
+}
+
+.cart{
+position:fixed;
+top:0;
+right:-100%;
+width:400px;
+max-width:100%;
+height:100vh;
+background:#fffaf7;
+padding:25px;
+overflow-y:auto;
+transition:.35s ease;
+z-index:3000;
+box-shadow:-10px 0 30px rgba(0,0,0,.15);
+display:flex;
+flex-direction:column;
+}
+
+.cart.open{
+right:0;
+}
+
+.cart-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.cart h2{
+font-size:28px;
+color:#b56d46;
+}
+
+.close-cart{
+background:#f1e3d8;
+border:none;
+padding:10px 14px;
+border-radius:12px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.cart-items{
+flex:1;
+}
+
+.cart-item{
+background:white;
+border:1px solid #ecd5c6;
+border-radius:16px;
+padding:14px;
+margin-bottom:14px;
+}
+
+.cart-item strong{
+display:block;
+font-size:18px;
+margin-bottom:8px;
+}
+
+.cart-item span{
+display:block;
+color:#9b6a4b;
+margin-top:5px;
+}
+
+.cart-total{
+padding-top:18px;
+border-top:2px dashed #e5c8b6;
+font-size:22px;
+font-weight:bold;
+color:#b56d46;
+margin-top:15px;
+}
+
+.finish-btn{
+width:100%;
+border:none;
+padding:18px;
+border-radius:18px;
+background:#25D366;
+color:white;
+font-size:20px;
+font-weight:bold;
+cursor:pointer;
+margin-top:20px;
+transition:.3s;
+}
+
+.finish-btn:hover{
+transform:scale(1.02);
+}
+
+.empty{
+text-align:center;
+padding:40px 10px;
+color:#9a6b4b;
+}
+
+@media(max-width:768px){
+
+.cart{
+width:100%;
+}
+
+.section h2{
+font-size:25px;
+}
+
+.item-name{
+font-size:17px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<img src="https://cdn.phototourl.com/free/2026-05-22-2c59372e-205f-434d-be70-c6c057775a88.png">
+
+<p class="subtitle">
+Doces & Salgados Artesanais ✨
+</p>
+
+</div>
+
+<div class="menu">
+
+<div class="section">
+
+<h2>🍰 Bolos</h2>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Bolo Chantilly 1kg</span>
+<span class="item-price">R$ 75</span>
+</div>
+<button class="btn"
+onclick="addToCart('Bolo Chantilly 1kg','R$ 75')">
+Adicionar
+</button>
+</div>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Bolo Chantininho 1kg</span>
+<span class="item-price">R$ 80</span>
+</div>
+<button class="btn"
+onclick="addToCart('Bolo Chantininho 1kg','R$ 80')">
+Adicionar
+</button>
+</div>
+
+<h2 style="margin-top:35px;">🍥 Bolo de Rolo 1kg</h2>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Tradicional Goiabada</span>
+<span class="item-price">R$ 40</span>
+</div>
+<button class="btn"
+onclick="addToCart('Bolo de Rolo Tradicional 1kg','R$ 40')">
+Adicionar
+</button>
+</div>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Chocolate e Doce de Leite</span>
+<span class="item-price">R$ 45</span>
+</div>
+<button class="btn"
+onclick="addToCart('Bolo de Rolo Chocolate 1kg','R$ 45')">
+Adicionar
+</button>
+</div>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Morango</span>
+<span class="item-price">R$ 50</span>
+</div>
+<button class="btn"
+onclick="addToCart('Bolo de Rolo Morango 1kg','R$ 50')">
+Adicionar
+</button>
+</div>
+
+<h2 style="margin-top:35px;">🍥 Bolo de Rolo 500g</h2>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Tradicional Goiabada</span>
+<span class="item-price">R$ 20</span>
+</div>
+<button class="btn"
+onclick="addToCart('Bolo de Rolo Tradicional 500g','R$ 20')">
+Adicionar
+</button>
+</div>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Chocolate e Doce de Leite</span>
+<span class="item-price">R$ 25</span>
+</div>
+<button class="btn"
+onclick="addToCart('Bolo de Rolo Chocolate 500g','R$ 25')">
+Adicionar
+</button>
+</div>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Morango</span>
+<span class="item-price">R$ 30</span>
+</div>
+<button class="btn"
+onclick="addToCart('Bolo de Rolo Morango 500g','R$ 30')">
+Adicionar
+</button>
+</div>
+
+<h2 style="margin-top:35px;">🥄 Bolo de Rolo no Pote</h2>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Tradicional Goiabada</span>
+<span class="item-price">R$ 4</span>
+</div>
+<button class="btn"
+onclick="addToCart('Bolo de Rolo no Pote Tradicional','R$ 4')">
+Adicionar
+</button>
+</div>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Chocolate e Doce de Leite</span>
+<span class="item-price">R$ 4</span>
+</div>
+<button class="btn"
+onclick="addToCart('Bolo de Rolo no Pote Chocolate','R$ 4')">
+Adicionar
+</button>
+</div>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Morango</span>
+<span class="item-price">R$ 5</span>
+</div>
+<button class="btn"
+onclick="addToCart('Bolo de Rolo no Pote Morango','R$ 5')">
+Adicionar
+</button>
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>🎁 Kits Festa</h2>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Kit Festa 1</span>
+<span class="item-price">R$ 100</span>
+</div>
+<p class="item-desc">
+Bolo 1kg + 20 doces + 30 salgados<br>
+Encomendar 7 dias antes
+</p>
+<button class="btn"
+onclick="addToCart('Kit Festa 1','R$ 100')">
+Adicionar
+</button>
+</div>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Kit Festa 2</span>
+<span class="item-price">R$ 180</span>
+</div>
+<p class="item-desc">
+Bolo 1,5kg + 40 doces + 50 salgados<br>
+Encomendar 7 dias antes
+</p>
+<button class="btn"
+onclick="addToCart('Kit Festa 2','R$ 180')">
+Adicionar
+</button>
+</div>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Kit Festa 3</span>
+<span class="item-price">R$ 210</span>
+</div>
+<p class="item-desc">
+Bolo 1,5kg + 60 doces + 100 salgados<br>
+Encomendar 7 dias antes
+</p>
+<button class="btn"
+onclick="addToCart('Kit Festa 3','R$ 210')">
+Adicionar
+</button>
+</div>
+
+<h2 style="margin-top:35px;">🥟 Mini Salgados</h2>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Mini Salgados</span>
+<span class="item-price">Consultar</span>
+</div>
+<p class="item-desc">
+A partir de 10 unidades
+</p>
+<button class="btn"
+onclick="addToCart('Mini Salgados','Consultar Valor')">
+Adicionar
+</button>
+</div>
+
+<h2 style="margin-top:35px;">🍬 Mini Doces</h2>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Mini Doces</span>
+<span class="item-price">Consultar</span>
+</div>
+<p class="item-desc">
+A partir de 10 unidades
+</p>
+<button class="btn"
+onclick="addToCart('Mini Doces','Consultar Valor')">
+Adicionar
+</button>
+</div>
+
+<h2 style="margin-top:35px;">🍍 Delícia de Abacaxi</h2>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Delícia de Abacaxi</span>
+<span class="item-price">R$ 5</span>
+</div>
+<button class="btn"
+onclick="addToCart('Delícia de Abacaxi','R$ 5')">
+Adicionar
+</button>
+</div>
+
+<h2 style="margin-top:35px;">🥧 Empadas</h2>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Frango</span>
+<span class="item-price">R$ 7</span>
+</div>
+<button class="btn"
+onclick="addToCart('Empada de Frango','R$ 7')">
+Adicionar
+</button>
+</div>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Frango c/ Cheddar ou Catupiry</span>
+<span class="item-price">R$ 7</span>
+</div>
+<button class="btn"
+onclick="addToCart('Empada Frango c/ Cheddar ou Catupiry','R$ 7')">
+Adicionar
+</button>
+</div>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Camarão</span>
+<span class="item-price">R$ 9</span>
+</div>
+<button class="btn"
+onclick="addToCart('Empada de Camarão','R$ 9')">
+Adicionar
+</button>
+</div>
+
+<div class="item">
+<div class="item-top">
+<span class="item-name">Charque</span>
+<span class="item-price">R$ 7</span>
+</div>
+<button class="btn"
+onclick="addToCart('Empada de Charque','R$ 7')">
+Adicionar
+</button>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<button class="cart-button"
+onclick="toggleCart()">
+🛒 Pedido (<span id="cart-count">0</span>)
+</button>
+
+<a class="whatsapp"
+href="https://wa.me/5581973324354"
+target="_blank">
+💬
+</a>
+
+<div class="cart-overlay"
+id="overlay"
+onclick="toggleCart()">
+</div>
+
+<div class="cart"
+id="cart">
+
+<div class="cart-header">
+
+<h2>Sua Comanda 🧾</h2>
+
+<button class="close-cart"
+onclick="toggleCart()">
+✕
+</button>
+
+</div>
+
+<div class="cart-items"
+id="cart-items">
+
+<div class="empty">
+Seu pedido está vazio
+</div>
+
+</div>
+
+<div class="cart-total">
+Itens: <span id="cart-total">0</span>
+</div>
+
+<button class="finish-btn"
+onclick="finishOrder()">
+FINALIZAR PEDIDO
+</button>
+
+</div>
+
+<script>
+
+const cart = [];
+
+function addToCart(name,price){
+
+const existing = cart.find(item => item.name === name);
+
+if(existing){
+
+existing.quantity += 1;
+
+}else{
+
+cart.push({
+name:name,
+price:price,
+quantity:1
+});
+
+}
+
+renderCart();
+
+}
+
+function renderCart(){
+
+const cartItems = document.getElementById('cart-items');
+
+const cartCount = document.getElementById('cart-count');
+
+const cartTotal = document.getElementById('cart-total');
+
+cartItems.innerHTML = '';
+
+let total = 0;
+
+if(cart.length === 0){
+
+cartItems.innerHTML = `
+<div class="empty">
+Seu pedido está vazio
+</div>
+`;
+
+}
+
+cart.forEach(item => {
+
+total += item.quantity;
+
+cartItems.innerHTML += `
+<div class="cart-item">
+
+<strong>${item.name}</strong>
+
+<span>${item.price}</span>
+
+<span>Quantidade: ${item.quantity}</span>
+
+</div>
+`;
+
+});
+
+cartCount.innerText = total;
+cartTotal.innerText = total;
+
+}
+
+function toggleCart(){
+
+document.getElementById('cart').classList.toggle('open');
+
+document.getElementById('overlay').classList.toggle('active');
+
+}
+
+function finishOrder(){
+
+if(cart.length === 0){
+
+alert('Adicione itens ao pedido');
+
+return;
+
+}
+
+let message =
+'Olá! Quero finalizar meu pedido:%0A%0A';
+
+cart.forEach(item => {
+
+message +=
+'• ' +
+item.name +
+' - ' +
+item.quantity +
+'x - ' +
+item.price +
+'%0A';
+
+});
+
+window.open(
+'https://wa.me/5581973324354?text=' + message,
+'_blank'
+);
+
+}
+
+</script>
+
+</body>
+</html>
